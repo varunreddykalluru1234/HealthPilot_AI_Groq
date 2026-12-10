@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { Activity } from 'lucide-react';
 import { AppProvider, useApp } from '@/context/AppContext';
 import { RouterProvider, useRouter } from '@/context/RouterContext';
-import { ToastProvider, useToast } from '@/components/Toast';
+import { ToastProvider } from '@/components/Toast';
 import { AppLayout } from '@/components/layout/AppLayout';
 import { LandingPage } from '@/pages/LandingPage';
 import { OnboardingPage } from '@/pages/OnboardingPage';
@@ -31,7 +31,6 @@ type AppView = 'landing' | 'auth' | 'onboarding' | 'app' | 'reset';
 function AppContent() {
   const { state, isLoading } = useApp();
   const { page, navigate } = useRouter();
-  const { showToast } = useToast();
   const [view, setView] = useState<AppView>(() => {
     try {
       const lastUser = localStorage.getItem('healthpilot_last_user_id');
@@ -63,10 +62,6 @@ function AppContent() {
     if (params.get('reset') === 'true' || hash.includes('type=recovery') || hash.includes('recovery')) {
       setView('reset');
       return;
-    }
-
-    if (params.get('confirmed') === 'true' || hash.includes('type=signup') || hash.includes('type=email_change')) {
-      window.history.replaceState({}, '', window.location.pathname);
     }
   }, []);
 

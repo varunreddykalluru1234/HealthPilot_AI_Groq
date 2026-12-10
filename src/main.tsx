@@ -20,7 +20,7 @@ if (typeof window !== 'undefined' && typeof Node === 'function' && Node.prototyp
       }
       return child;
     }
-    return originalRemoveChild.call(this, child);
+    return originalRemoveChild.call(this, child) as T;
   };
 
   const originalInsertBefore = Node.prototype.insertBefore;
@@ -28,14 +28,14 @@ if (typeof window !== 'undefined' && typeof Node === 'function' && Node.prototyp
     if (referenceNode && referenceNode.parentNode !== this) {
       if (referenceNode && referenceNode.parentNode) {
         try {
-          return originalInsertBefore.call(referenceNode.parentNode, newNode, referenceNode);
+          return originalInsertBefore.call(referenceNode.parentNode, newNode, referenceNode) as T;
         } catch {
-          return originalInsertBefore.call(this, newNode, null);
+          return originalInsertBefore.call(this, newNode, null) as T;
         }
       }
-      return originalInsertBefore.call(this, newNode, null);
+      return originalInsertBefore.call(this, newNode, null) as T;
     }
-    return originalInsertBefore.call(this, newNode, referenceNode);
+    return originalInsertBefore.call(this, newNode, referenceNode) as T;
   };
 }
 

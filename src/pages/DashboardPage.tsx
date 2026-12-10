@@ -451,12 +451,12 @@ export function DashboardPage() {
 
       {/* ABDM / ABHA Digital Records Quick Card */}
       <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-teal-50/70 via-white to-slate-50 border border-teal-100/90 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-xs">
-        <div className="flex items-center gap-3.5">
+        <div className="flex items-center gap-3.5 min-w-0">
           <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-teal-600 to-emerald-500 text-white flex items-center justify-center flex-shrink-0 shadow-sm shadow-teal-600/20">
             <FileHeart className="w-5 h-5" />
           </div>
-          <div>
-            <div className="flex items-center gap-2">
+          <div className="min-w-0">
+            <div className="flex items-center gap-2 flex-wrap">
               <span className="text-xs font-bold text-teal-900 uppercase tracking-wider">ABDM / ABHA Digital Health Identity</span>
               {state.abhaConnection?.isConnected ? (
                 <span className="px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1">
@@ -489,7 +489,7 @@ export function DashboardPage() {
       <div>
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
           <div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 flex-wrap">
               <h2 className="font-heading font-bold text-navy-950 text-base">Key Biometric Vitals</h2>
               <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-teal-50 text-teal-700 border border-teal-200">
                 Synced from Health Profile
@@ -579,7 +579,7 @@ export function DashboardPage() {
 
       <div className="grid lg:grid-cols-3 gap-6">
         {/* Upcoming Tasks */}
-        <Card className="lg:col-span-1">
+        <Card className="lg:col-span-1 min-w-0">
           <div className="p-5 border-b border-slate-100 flex items-center justify-between">
             <h3 className="font-semibold text-navy-800">Upcoming Tasks</h3>
             <button onClick={() => navigate('reminders')} className="text-xs text-teal-600 hover:text-teal-700 font-medium">View all</button>
@@ -623,7 +623,7 @@ export function DashboardPage() {
         </Card>
 
         {/* Recent Records */}
-        <Card className="lg:col-span-1">
+        <Card className="lg:col-span-1 min-w-0">
           <div className="p-5 border-b border-slate-100 flex items-center justify-between">
             <h3 className="font-semibold text-navy-800">Recent Records</h3>
             <button onClick={() => navigate('records')} className="text-xs text-teal-600 hover:text-teal-700 font-medium">View all</button>
@@ -650,7 +650,7 @@ export function DashboardPage() {
         </Card>
 
         {/* Quick Actions */}
-        <Card className="lg:col-span-1">
+        <Card className="lg:col-span-1 min-w-0">
           <div className="p-5 border-b border-slate-100">
             <h3 className="font-semibold text-navy-800">Quick Actions</h3>
           </div>

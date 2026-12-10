@@ -33,7 +33,7 @@ export function LandingPage({ onGetStarted, onExploreDemo, onGoToApp }: LandingP
   ];
 
   return (
-    <div className="min-h-screen bg-white text-navy-800">
+    <div className="min-h-screen w-full overflow-x-hidden bg-white text-navy-800">
       {/* Navigation Header */}
       <nav className="sticky top-0 left-0 right-0 z-50 backdrop-blur-md bg-white/90 border-b border-slate-100 px-6 py-4">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
@@ -77,7 +77,7 @@ export function LandingPage({ onGetStarted, onExploreDemo, onGoToApp }: LandingP
 
         <div className="relative max-w-7xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div>
+            <div className="min-w-0">
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-teal-50 border border-teal-100 mb-6">
                 <Sparkles className="w-4 h-4 text-teal-600" />
                 <span className="text-sm font-medium text-teal-700">AI-Powered Personal Health Copilot</span>
@@ -112,7 +112,7 @@ export function LandingPage({ onGetStarted, onExploreDemo, onGoToApp }: LandingP
             </div>
 
             {/* Product Preview Card */}
-            <div className="relative">
+            <div className="relative min-w-0">
               <div className="bg-white rounded-3xl shadow-xl border border-slate-200/90 p-6 transition-all duration-300 hover:shadow-2xl">
                 <div className="flex items-center justify-between mb-5 pb-3 border-b border-slate-100">
                   <div>

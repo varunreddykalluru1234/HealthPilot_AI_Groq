@@ -199,7 +199,7 @@ export function CopilotPage() {
   };
 
   return (
-    <div className="flex flex-col h-[calc(100dvh-12rem)] sm:h-[calc(100dvh-9.5rem)] lg:h-[calc(100dvh-4.5rem)]">
+    <div className="flex flex-col w-full min-w-0 h-[calc(100dvh-12rem)] sm:h-[calc(100dvh-9.5rem)] lg:h-[calc(100dvh-4.5rem)]">
       {/* Header */}
       <div className="mb-3 sm:mb-4">
         <div className="flex items-center justify-between mb-1">
@@ -241,7 +241,7 @@ export function CopilotPage() {
 
       <div className="flex-1 min-h-0 flex flex-col bg-white rounded-2xl shadow-card border border-slate-100 overflow-hidden">
         {/* Messages */}
-        <div className="flex-1 overflow-y-auto p-3.5 sm:p-6 space-y-3 sm:space-y-4">
+        <div className="flex-1 overflow-y-auto overflow-x-hidden p-3.5 sm:p-6 space-y-3 sm:space-y-4">
           {messages.length === 0 && !isTyping && (
             <div className="flex flex-col items-center justify-center h-full text-center py-12">
               <div className="w-16 h-16 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center mb-4">
@@ -281,7 +281,7 @@ export function CopilotPage() {
                 </div>
               )}
 
-              <div className="max-w-[88%] sm:max-w-[80%]">
+              <div className="max-w-[88%] sm:max-w-[80%] min-w-0 break-words">
                 {msg.role === 'user' ? (
                   <div className="bg-gradient-to-r from-teal-600 to-teal-700 text-white rounded-2xl rounded-tr-sm px-4 py-3 shadow-sm">
                     <p className="text-[14.5px] leading-relaxed whitespace-pre-line font-medium">{msg.content}</p>
@@ -379,7 +379,7 @@ export function CopilotPage() {
               <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-teal-500 to-emerald-600 text-white flex items-center justify-center shadow-sm flex-shrink-0 mt-0.5">
                 <Sparkles className="w-4 h-4" />
               </div>
-              <div className="max-w-[88%] sm:max-w-[80%] bg-white rounded-2xl rounded-tl-sm p-4 sm:p-5 border border-teal-200 shadow-card space-y-2">
+              <div className="max-w-[88%] sm:max-w-[80%] min-w-0 break-words bg-white rounded-2xl rounded-tl-sm p-4 sm:p-5 border border-teal-200 shadow-card space-y-2">
                 <div className="flex items-center gap-2 pb-2 border-b border-slate-100">
                   <span className="font-heading font-semibold text-xs text-navy-900">HealthPilot Copilot</span>
                   <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-teal-100 text-teal-800 font-medium animate-pulse">

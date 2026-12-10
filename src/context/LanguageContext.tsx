@@ -119,21 +119,21 @@ interface LanguageContextValue {
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
+function clearGoogleTranslationCookies() {
+  if (typeof window === 'undefined') return;
+  document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
+  if (window.location.hostname) {
+    document.cookie = `googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; domain=${window.location.hostname}; path=/;`;
+    document.cookie = `googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; domain=.${window.location.hostname}; path=/;`;
+  }
+}
+
 function applyGoogleTranslation(lang: LangCode) {
   if (typeof window === 'undefined') return;
 
   try {
     if (lang === 'en') {
-      document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
-      if (window.location.hostname) {
-        document.cookie = `googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; domain=${window.location.hostname}; path=/;`;
-        document.cookie = `googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; domain=.${window.location.hostname}; path=/;`;
-      }
-      document.cookie = 'googtrans=/en/en; path=/;';
-      if (window.location.hostname) {
-        document.cookie = `googtrans=/en/en; domain=${window.location.hostname}; path=/;`;
-        document.cookie = `googtrans=/en/en; domain=.${window.location.hostname}; path=/;`;
-      }
+      clearGoogleTranslationCookies();
     } else {
       const val = `/en/${lang}`;
       document.cookie = `googtrans=${val}; path=/;`;
@@ -146,7 +146,12 @@ function applyGoogleTranslation(lang: LangCode) {
     const triggerSelect = () => {
       const select = document.querySelector('.goog-te-combo') as HTMLSelectElement | null;
       if (select) {
-        if (select.value !== lang) {
+        if (lang === 'en') {
+          if (select.value && select.value !== 'en') {
+            select.value = 'en';
+            select.dispatchEvent(new Event('change'));
+          }
+        } else if (select.value !== lang) {
           select.value = lang;
           select.dispatchEvent(new Event('change'));
         }
@@ -155,7 +160,9 @@ function applyGoogleTranslation(lang: LangCode) {
       return false;
     };
 
-    if (!triggerSelect()) {
+    if (lang === 'en') {
+      triggerSelect();
+    } else if (!triggerSelect()) {
       setTimeout(triggerSelect, 200);
       setTimeout(triggerSelect, 600);
       setTimeout(triggerSelect, 1200);
@@ -169,11 +176,22 @@ function applyGoogleTranslation(lang: LangCode) {
 // ─── Provider ─────────────────────────────────────────────────────────────────
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [uiLang, setUiLangState] = useState<LangCode>(() => loadLang(KEY_UI_LANG, 'en'));
+  // Always start in English when the user opens the website
+  const [uiLang, setUiLangState] = useState<LangCode>(() => {
+    try {
+      localStorage.removeItem(KEY_UI_LANG);
+    } catch {
+      // ignore
+    }
+    clearGoogleTranslationCookies();
+    return 'en';
+  });
   const [summaryLang, setSummaryLangState] = useState<LangCode>(() => loadLang(KEY_SUMMARY_LANG, 'en'));
   const [ocrLang, setOcrLangState] = useState<LangCode>(() => loadLang(KEY_OCR_LANG, 'en'));
 
   useEffect(() => {
+    document.documentElement.lang = uiLang;
+    document.documentElement.dir = getLangMeta(uiLang).dir;
     translateDOM(uiLang);
     applyGoogleTranslation(uiLang);
 
@@ -200,13 +218,9 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   const setUiLang = useCallback((lang: LangCode) => {
     setUiLangState(lang);
-    try {
-      localStorage.setItem(KEY_UI_LANG, lang);
-    } catch {
-      // ignore
-    }
-    // Update <html lang> attribute for accessibility
+    // Update <html lang> and <html dir> attributes
     document.documentElement.lang = lang;
+    document.documentElement.dir = getLangMeta(lang).dir;
     translateDOM(lang);
     applyGoogleTranslation(lang);
   }, []);

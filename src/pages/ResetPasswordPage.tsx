@@ -124,7 +124,7 @@ export function ResetPasswordPage({ onBack }: ResetPasswordPageProps) {
   const configError = !isSupabaseConfigured;
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-50 p-6">
+    <div className="min-h-screen w-full overflow-x-hidden flex items-center justify-center bg-slate-50 p-6">
       <div className="w-full max-w-md">
         <div className="flex items-center gap-2.5 mb-8 justify-center">
           <div className="w-10 h-10 rounded-xl bg-teal-600 flex items-center justify-center">

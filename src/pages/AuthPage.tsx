@@ -60,32 +60,6 @@ export function AuthPage({ onSuccess, onBack }: AuthPageProps) {
         });
         if (error) throw error;
 
-        // If session is returned immediately (email confirmation disabled in Supabase)
-        if (data.session && data.user?.id) {
-          dispatch({ type: 'LOGIN', mode: 'real' });
-          showToast('Account created successfully! Welcome to HealthPilot AI.', 'success');
-          setLoading(false);
-          onSuccess();
-          hydrateUser(data.user.id, data.user).catch(console.warn);
-          return;
-        }
-
-        // If session was not included, attempt automatic instant sign in without requiring email confirmation
-        const { data: signInData, error: signInError } = await supabase.auth.signInWithPassword({
-          email: form.email.trim(),
-          password: form.password,
-        });
-
-        if (!signInError && signInData?.user?.id) {
-          dispatch({ type: 'LOGIN', mode: 'real' });
-          showToast('Account created successfully! Welcome to HealthPilot AI.', 'success');
-          setLoading(false);
-          onSuccess();
-          hydrateUser(signInData.user.id, signInData.user).catch(console.warn);
-          return;
-        }
-
-        // If user was created, grant immediate dashboard access so user is never blocked by email confirmation
         if (data.user?.id) {
           dispatch({ type: 'LOGIN', mode: 'real' });
           showToast('Account created successfully! Welcome to HealthPilot AI.', 'success');
@@ -123,7 +97,10 @@ export function AuthPage({ onSuccess, onBack }: AuthPageProps) {
       }
     } catch (err) {
       setLoading(false);
-      const msg = err instanceof Error ? err.message : 'Authentication failed. Please try again.';
+      const rawMsg = err instanceof Error ? err.message : 'Authentication failed. Please try again.';
+      const msg = rawMsg.toLowerCase().includes('email not confirmed')
+        ? 'Your Supabase project still has "Confirm email" enabled. Turn off "Confirm email" in Supabase Dashboard → Authentication → Providers → Email.'
+        : rawMsg;
       setErrors({ email: msg });
     }
   };
@@ -172,7 +149,7 @@ export function AuthPage({ onSuccess, onBack }: AuthPageProps) {
   };
 
   return (
-    <div className="min-h-screen flex">
+    <div className="min-h-screen w-full flex overflow-x-hidden">
       {/* Left panel */}
       <div className="hidden lg:flex lg:w-1/2 bg-navy-800 relative overflow-hidden">
         <div className="absolute inset-0">
@@ -208,7 +185,7 @@ export function AuthPage({ onSuccess, onBack }: AuthPageProps) {
       </div>
 
       {/* Right panel - form */}
-      <div className="flex-1 flex items-center justify-center p-6 bg-white">
+      <div className="flex-1 min-w-0 flex items-center justify-center p-6 bg-white">
         <div className="w-full max-w-md">
           <button onClick={onBack} className="flex items-center gap-2 text-sm text-navy-400 hover:text-navy-600 mb-8 transition-colors">
             <ArrowLeft className="w-4 h-4" />

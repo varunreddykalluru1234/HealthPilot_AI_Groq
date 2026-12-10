@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/healthpilot.svg" />
@@ -19,6 +19,18 @@
   <body>
     <div id="google_translate_element" style="display:none"></div>
     <script type="text/javascript">
+      // Ensure every fresh website open starts in English (LTR) without stale Google Translate state
+      (function () {
+        try {
+          document.documentElement.lang = 'en';
+          document.documentElement.dir = 'ltr';
+          document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
+          if (window.location.hostname) {
+            document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; domain=' + window.location.hostname + '; path=/;';
+            document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; domain=.' + window.location.hostname + '; path=/;';
+          }
+        } catch (e) {}
+      })();
       window.googleTranslateElementInit = function() {
         if (window.google && window.google.translate) {
           try {
