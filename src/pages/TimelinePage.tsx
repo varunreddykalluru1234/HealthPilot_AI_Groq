@@ -59,7 +59,7 @@ export function TimelinePage() {
           <button
             key={opt.key}
             onClick={() => setActiveFilter(opt.key)}
-            className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all ${activeFilter === opt.key ? 'bg-teal-600 text-white' : 'bg-white border border-slate-200 text-navy-500 hover:border-teal-300'}`}
+            className={`px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${activeFilter === opt.key ? 'bg-[#2563EB] text-white shadow-xs' : 'bg-white border border-slate-200 text-[#64748B] hover:border-[#2563EB]/40 hover:text-[#0F172A]'}`}
           >
             {opt.label}
           </button>

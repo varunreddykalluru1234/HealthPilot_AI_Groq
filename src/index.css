@@ -21,9 +21,11 @@
   }
 
   body {
-    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
-    @apply bg-slate-50/70 text-navy-800 antialiased selection:bg-teal-100 selection:text-teal-900;
-    letter-spacing: -0.012em;
+    font-family: 'Inter', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: #F8FAFC;
+    color: #0F172A;
+    @apply antialiased selection:bg-primary-100 selection:text-primary-900;
+    letter-spacing: -0.011em;
     -webkit-tap-highlight-color: transparent;
     overflow-x: hidden;
     max-width: 100%;
@@ -37,13 +39,13 @@
   }
 
   h1, h2, h3, h4, .font-heading {
-    font-family: 'Outfit', 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-family: 'Plus Jakarta Sans', 'Outfit', 'Inter', system-ui, sans-serif;
     letter-spacing: -0.025em;
     font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
   }
 
   *:focus-visible {
-    @apply outline-none ring-2 ring-teal-500/60 ring-offset-2 ring-offset-white rounded-lg;
+    @apply outline-none ring-2 ring-primary-600/50 ring-offset-2 ring-offset-white rounded-lg;
   }
 
   ::-webkit-scrollbar {
@@ -62,36 +64,42 @@
 
 @layer components {
   .card {
-    @apply bg-white rounded-2xl shadow-card border border-slate-100/90 transition-all duration-300;
+    @apply bg-white rounded-2xl shadow-card border border-slate-200/80 transition-all duration-200;
   }
 
   .card-hover {
-    @apply hover:shadow-card-hover hover:border-teal-200/60 hover:-translate-y-0.5 cursor-pointer;
+    @apply hover:shadow-card-hover hover:border-primary-200/80 hover:-translate-y-0.5 cursor-pointer;
   }
 
   .glass-panel {
-    @apply bg-white/80 backdrop-blur-md border border-white/50 shadow-card;
+    @apply bg-white/85 backdrop-blur-md border border-slate-200/70 shadow-card;
   }
 
   .glass-card {
-    @apply bg-white/70 backdrop-blur-lg border border-white/60 shadow-card-hover;
+    @apply bg-white/80 backdrop-blur-lg border border-slate-200/70 shadow-card-hover;
   }
 
   .glass-pill {
-    @apply bg-white/85 backdrop-blur-md border border-slate-200/70 shadow-sm;
+    @apply bg-white/90 backdrop-blur-md border border-slate-200/80 shadow-sm;
   }
 
   .gradient-text-teal {
-    @apply bg-gradient-to-r from-teal-600 via-teal-500 to-emerald-500 bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-[#2563EB] to-[#0EA5A4] bg-clip-text text-transparent;
   }
 
   .gradient-text-navy {
-    @apply bg-gradient-to-r from-navy-900 via-navy-800 to-navy-700 bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-[#0F172A] via-[#1E293B] to-[#334155] bg-clip-text text-transparent;
   }
 
   .input-base {
     /* text-base on mobile prevents iOS Safari from automatically zooming into the page on focus */
-    @apply w-full px-4 py-2.5 rounded-xl border border-slate-200 bg-white text-navy-800 placeholder:text-slate-400 transition-all duration-200 focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10 focus:outline-none text-base sm:text-sm;
+    @apply w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-[#0F172A] placeholder:text-slate-400 transition-all duration-200 focus:border-[#2563EB] focus:ring-4 focus:ring-[#2563EB]/10 focus:outline-none text-base sm:text-sm;
+  }
+
+  .skeleton-shimmer {
+    background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.8s linear infinite;
   }
 
   .pb-safe {

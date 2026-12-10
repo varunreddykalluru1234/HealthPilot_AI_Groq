@@ -151,32 +151,32 @@ export function AuthPage({ onSuccess, onBack }: AuthPageProps) {
   return (
     <div className="min-h-screen w-full flex overflow-x-hidden">
       {/* Left panel */}
-      <div className="hidden lg:flex lg:w-1/2 bg-navy-800 relative overflow-hidden">
+      <div className="hidden lg:flex lg:w-1/2 bg-[#0F172A] relative overflow-hidden">
         <div className="absolute inset-0">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-teal-600/20 rounded-full blur-3xl" />
-          <div className="absolute bottom-0 left-0 w-72 h-72 bg-teal-500/10 rounded-full blur-3xl" />
+          <div className="absolute top-0 right-0 w-96 h-96 bg-[#2563EB]/25 rounded-full blur-3xl" />
+          <div className="absolute bottom-0 left-0 w-80 h-80 bg-[#0EA5A4]/20 rounded-full blur-3xl" />
         </div>
         <div className="relative flex flex-col justify-between p-12 text-white">
           <div className="flex items-center gap-2.5">
-            <div className="w-10 h-10 rounded-xl bg-teal-600 flex items-center justify-center">
-              <Activity className="w-5 h-5 text-white" />
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#2563EB] to-[#0EA5A4] flex items-center justify-center shadow-md shadow-blue-600/25">
+              <Activity className="w-5 h-5 text-white stroke-[2.5]" />
             </div>
-            <span className="font-bold text-lg">HealthPilot AI</span>
+            <span className="font-heading font-bold text-lg tracking-tight">HealthPilot AI</span>
           </div>
           <div>
-            <h2 className="text-4xl font-bold leading-tight mb-4">
+            <h2 className="font-heading text-4xl font-bold leading-tight mb-4">
               Your Health,
               <br />
               Understood. Organized. Managed.
             </h2>
-            <p className="text-navy-200 leading-relaxed max-w-md">
+            <p className="text-slate-300 leading-relaxed max-w-md">
               An AI-powered personal health copilot that brings your health information together, helps you understand it, and supports you throughout your healthcare journey.
             </p>
           </div>
           <div className="space-y-3">
             {['AI-powered report analysis', 'Track your health journey', 'Personalized insights from your data'].map((f) => (
-              <div key={f} className="flex items-center gap-3 text-navy-200">
-                <div className="w-1.5 h-1.5 rounded-full bg-teal-400" />
+              <div key={f} className="flex items-center gap-3 text-slate-200 text-sm">
+                <div className="w-2 h-2 rounded-full bg-[#0EA5A4]" />
                 {f}
               </div>
             ))}
@@ -187,16 +187,16 @@ export function AuthPage({ onSuccess, onBack }: AuthPageProps) {
       {/* Right panel - form */}
       <div className="flex-1 min-w-0 flex items-center justify-center p-6 bg-white">
         <div className="w-full max-w-md">
-          <button onClick={onBack} className="flex items-center gap-2 text-sm text-navy-400 hover:text-navy-600 mb-8 transition-colors">
+          <button onClick={onBack} className="flex items-center gap-2 text-sm text-[#64748B] hover:text-[#0F172A] mb-8 transition-colors cursor-pointer">
             <ArrowLeft className="w-4 h-4" />
             Back to home
           </button>
 
           <div className="lg:hidden flex items-center gap-2.5 mb-8">
-            <div className="w-10 h-10 rounded-xl bg-teal-600 flex items-center justify-center">
-              <Activity className="w-5 h-5 text-white" />
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#2563EB] to-[#0EA5A4] flex items-center justify-center">
+              <Activity className="w-5 h-5 text-white stroke-[2.5]" />
             </div>
-            <span className="font-bold text-navy-800 text-lg">HealthPilot AI</span>
+            <span className="font-heading font-bold text-[#0F172A] text-lg">HealthPilot AI</span>
           </div>
 
           {view === 'forgot' ? (

@@ -75,9 +75,9 @@ type Translations = Record<TranslationKey, string>;
 
 const en: Translations = {
   // Nav
-  'nav.dashboard': 'Dashboard', 'nav.copilot': 'AI Copilot', 'nav.records': 'Records', 'nav.abha': 'ABHA & Records',
-  'nav.reports': 'Reports', 'nav.reportAnalysis': 'Report Analysis', 'nav.reportComparison': 'Report Comparison',
-  'nav.medications': 'Medications', 'nav.reminders': 'Reminders',
+  'nav.dashboard': 'Dashboard', 'nav.copilot': 'AI Health Assistant', 'nav.records': 'Records', 'nav.abha': 'ABHA & Records',
+  'nav.reports': 'Medical Reports', 'nav.reportAnalysis': 'Report Analysis', 'nav.reportComparison': 'Report Comparison',
+  'nav.medications': 'Medications', 'nav.reminders': 'Appointments',
   'nav.goals': 'Goals', 'nav.insights': 'Insights', 'nav.timeline': 'Timeline',
   'nav.profile': 'Profile', 'nav.settings': 'Settings', 'nav.privacy': 'Privacy & Safety', 'nav.signOut': 'Sign Out',
   // Pages

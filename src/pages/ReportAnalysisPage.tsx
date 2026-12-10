@@ -77,20 +77,25 @@ export function ReportAnalysisPage() {
   return (
     <div className="space-y-6">
       {/* Back + Title */}
-      <div className="flex items-center gap-3">
-        <button onClick={() => navigate('reports')} className="p-2 rounded-lg hover:bg-slate-100 transition-colors">
-          <ArrowLeft className="w-5 h-5 text-navy-500" />
-        </button>
-        <div className="flex-1">
-          <div className="flex items-center gap-2 flex-wrap">
-            <h1 className="text-2xl font-bold text-navy-800">{report.title}</h1>
-            {report.source === 'demo' && <Badge variant="amber" icon={<Sparkles className="w-3 h-3" />}>Demo Data</Badge>}
-            <Badge variant="teal">{docLabel}</Badge>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-3 min-w-0">
+          <button onClick={() => navigate('reports')} className="p-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 transition-colors cursor-pointer flex-shrink-0">
+            <ArrowLeft className="w-4 h-4 text-[#0F172A]" />
+          </button>
+          <div className="min-w-0">
+            <div className="flex items-center gap-2 flex-wrap">
+              <h1 className="font-heading text-xl sm:text-2xl font-bold text-[#0F172A] truncate">{report.title}</h1>
+              {report.source === 'demo' && <Badge variant="amber" icon={<Sparkles className="w-3 h-3" />}>Demo Data</Badge>}
+              <Badge variant="blue">{docLabel}</Badge>
+            </div>
+            <p className="text-[#64748B] text-xs sm:text-sm mt-0.5">
+              {formatDate(report.reportDate)}{report.provider ? ` · ${report.provider}` : ''}
+            </p>
           </div>
-          <p className="text-navy-400 text-sm mt-0.5">
-            {formatDate(report.reportDate)}{report.provider ? ` · ${report.provider}` : ''}
-          </p>
         </div>
+        <Button size="sm" variant="outline" leftIcon={<Brain className="w-4 h-4 text-[#2563EB]" />} onClick={() => navigate('copilot')}>
+          Discuss with AI Assistant
+        </Button>
       </div>
 
       {/* Section navigation */}
@@ -99,7 +104,7 @@ export function ReportAnalysisPage() {
           <button
             key={key}
             onClick={() => { setActiveSection(key as typeof activeSection); setSelectedResultId(null); }}
-            className={`px-3 py-2 rounded-lg text-sm font-medium transition-all whitespace-nowrap ${activeSection === key ? 'bg-white text-navy-700 shadow-sm' : 'text-navy-400 hover:text-navy-600'}`}
+            className={`px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all whitespace-nowrap cursor-pointer ${activeSection === key ? 'bg-white text-[#2563EB] shadow-2xs' : 'text-[#64748B] hover:text-[#0F172A]'}`}
           >
             {label}
           </button>
@@ -108,93 +113,157 @@ export function ReportAnalysisPage() {
 
       {/* ── Overview ──────────────────────────────────────────────────── */}
       {activeSection === 'overview' && (
-        <Card>
-          <CardHeader title="Report Information" icon={<FileText className="w-5 h-5" />} />
-          <CardBody>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-5">
-              <div>
-                <p className="text-xs text-navy-400 mb-1">Document Name</p>
-                <p className="text-sm font-medium text-navy-700">{report.title}</p>
+        <div className="space-y-5">
+          <Card>
+            <CardHeader title="Extracted Medical Summary" icon={<FileText className="w-4 h-4" />} />
+            <CardBody>
+              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-5">
+                <div>
+                  <p className="text-xs text-[#64748B] mb-1">Document Name</p>
+                  <p className="text-sm font-semibold text-[#0F172A]">{report.title}</p>
+                </div>
+                <div>
+                  <p className="text-xs text-[#64748B] mb-1">Date</p>
+                  <p className="text-sm font-semibold text-[#0F172A]">{formatDate(report.reportDate)}</p>
+                </div>
+                <div>
+                  <p className="text-xs text-[#64748B] mb-1">Provider</p>
+                  <p className="text-sm font-semibold text-[#0F172A]">{report.provider || 'Not specified'}</p>
+                </div>
+                <div>
+                  <p className="text-xs text-[#64748B] mb-1">Document Type</p>
+                  <p className="text-sm font-semibold text-[#0F172A]">{docLabel}</p>
+                </div>
               </div>
-              <div>
-                <p className="text-xs text-navy-400 mb-1">Date</p>
-                <p className="text-sm font-medium text-navy-700">{formatDate(report.reportDate)}</p>
-              </div>
-              <div>
-                <p className="text-xs text-navy-400 mb-1">Provider</p>
-                <p className="text-sm font-medium text-navy-700">{report.provider || 'Not specified'}</p>
-              </div>
-              <div>
-                <p className="text-xs text-navy-400 mb-1">Document Type</p>
-                <p className="text-sm font-medium text-navy-700">{docLabel}</p>
-              </div>
-            </div>
 
-            {/* Summary stats */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-slate-100">
-              <div className="p-3 bg-teal-50 rounded-xl text-center">
-                <p className="text-2xl font-bold text-teal-700">{withinCount}</p>
-                <p className="text-xs text-teal-600 mt-0.5">Within range</p>
+              {/* Summary stats */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-slate-100">
+                <div className="p-3.5 bg-green-50 border border-green-100 rounded-xl text-center">
+                  <p className="font-heading text-2xl font-extrabold text-[#16A34A]">{withinCount}</p>
+                  <p className="text-xs font-medium text-[#16A34A] mt-0.5">Within range</p>
+                </div>
+                <div className="p-3.5 bg-red-50 border border-red-100 rounded-xl text-center">
+                  <p className="font-heading text-2xl font-extrabold text-[#EF4444]">{outsideCount}</p>
+                  <p className="text-xs font-medium text-[#EF4444] mt-0.5">Outside range</p>
+                </div>
+                <div className="p-3.5 bg-[#EFF6FF] border border-[#DBEAFE] rounded-xl text-center">
+                  <p className="font-heading text-2xl font-extrabold text-[#2563EB]">{report.medicines?.length ?? 0}</p>
+                  <p className="text-xs font-medium text-[#2563EB] mt-0.5">Medicines</p>
+                </div>
+                <div className="p-3.5 bg-[#F0FDFA] border border-[#CCFBF1] rounded-xl text-center">
+                  <p className="font-heading text-2xl font-extrabold text-[#0EA5A4]">{report.diagnoses?.length ?? 0}</p>
+                  <p className="text-xs font-medium text-[#0F766E] mt-0.5">Diagnoses</p>
+                </div>
               </div>
-              <div className="p-3 bg-red-50 rounded-xl text-center">
-                <p className="text-2xl font-bold text-red-700">{outsideCount}</p>
-                <p className="text-xs text-red-600 mt-0.5">Outside range</p>
-              </div>
-              <div className="p-3 bg-blue-50 rounded-xl text-center">
-                <p className="text-2xl font-bold text-blue-700">{report.medicines?.length ?? 0}</p>
-                <p className="text-xs text-blue-600 mt-0.5">Medicines</p>
-              </div>
-              <div className="p-3 bg-purple-50 rounded-xl text-center">
-                <p className="text-2xl font-bold text-purple-700">{report.diagnoses?.length ?? 0}</p>
-                <p className="text-xs text-purple-600 mt-0.5">Diagnoses</p>
-              </div>
-            </div>
 
-            {/* Quick navigation */}
-            <div className="grid sm:grid-cols-2 gap-2 mt-4">
-              {hasLabs && (
-                <button onClick={() => setActiveSection('labs')} className="flex items-center gap-3 p-3 bg-slate-50 hover:bg-slate-100 rounded-xl text-left transition-colors">
-                  <Activity className="w-5 h-5 text-teal-600" />
-                  <div>
-                    <p className="text-sm font-medium text-navy-700">Lab Results</p>
-                    <p className="text-xs text-navy-400">{report.results.length} test values extracted</p>
+              {/* Quick navigation */}
+              <div className="grid sm:grid-cols-2 gap-2.5 mt-4">
+                {hasLabs && (
+                  <button onClick={() => setActiveSection('labs')} className="flex items-center gap-3 p-3 bg-slate-50 hover:bg-[#F0FDFA] border border-slate-100 hover:border-[#CCFBF1] rounded-xl text-left transition-all cursor-pointer">
+                    <Activity className="w-5 h-5 text-[#0EA5A4]" />
+                    <div>
+                      <p className="text-sm font-semibold text-[#0F172A]">Lab Results</p>
+                      <p className="text-xs text-[#64748B]">{report.results.length} test values extracted</p>
+                    </div>
+                    <ChevronRight className="w-4 h-4 text-slate-400 ml-auto" />
+                  </button>
+                )}
+                {hasMeds && (
+                  <button onClick={() => setActiveSection('medicines')} className="flex items-center gap-3 p-3 bg-slate-50 hover:bg-[#EFF6FF] border border-slate-100 hover:border-[#DBEAFE] rounded-xl text-left transition-all cursor-pointer">
+                    <Pill className="w-5 h-5 text-[#2563EB]" />
+                    <div>
+                      <p className="text-sm font-semibold text-[#0F172A]">Medicines</p>
+                      <p className="text-xs text-[#64748B]">{report.medicines!.length} medicines & dosages</p>
+                    </div>
+                    <ChevronRight className="w-4 h-4 text-slate-400 ml-auto" />
+                  </button>
+                )}
+                {hasDiagnoses && (
+                  <button onClick={() => setActiveSection('diagnoses')} className="flex items-center gap-3 p-3 bg-slate-50 hover:bg-indigo-50/50 border border-slate-100 rounded-xl text-left transition-all cursor-pointer">
+                    <Stethoscope className="w-5 h-5 text-indigo-600" />
+                    <div>
+                      <p className="text-sm font-semibold text-[#0F172A]">Diagnoses</p>
+                      <p className="text-xs text-[#64748B]">{report.diagnoses!.length} diagnoses recorded</p>
+                    </div>
+                    <ChevronRight className="w-4 h-4 text-slate-400 ml-auto" />
+                  </button>
+                )}
+                {hasDischarge && (
+                  <button onClick={() => setActiveSection('discharge')} className="flex items-center gap-3 p-3 bg-slate-50 hover:bg-rose-50/50 border border-slate-100 rounded-xl text-left transition-all cursor-pointer">
+                    <FileHeart className="w-5 h-5 text-[#EF4444]" />
+                    <div>
+                      <p className="text-sm font-semibold text-[#0F172A]">Discharge Summary</p>
+                      <p className="text-xs text-[#64748B]">Admission, discharge, follow-up details</p>
+                    </div>
+                    <ChevronRight className="w-4 h-4 text-slate-400 ml-auto" />
+                  </button>
+                )}
+              </div>
+            </CardBody>
+          </Card>
+
+          {/* Important Observations */}
+          {outsideCount > 0 && (
+            <Card className="border-amber-200/80 bg-amber-50/40">
+              <CardHeader
+                title="Important Observations"
+                subtitle={`${outsideCount} biomarker(s) fall outside reference range`}
+                icon={<AlertTriangle className="w-4 h-4 text-[#F59E0B]" />}
+              />
+              <CardBody className="grid sm:grid-cols-2 gap-2.5">
+                {report.results
+                  .filter((r) => r.status === 'outside_range')
+                  .map((r) => (
+                    <button
+                      key={r.id}
+                      onClick={() => { setActiveSection('labs'); setSelectedResultId(r.id); }}
+                      className="flex items-center justify-between gap-3 p-3 bg-white rounded-xl border border-amber-200/70 hover:border-[#EF4444]/50 text-left transition-all cursor-pointer"
+                    >
+                      <div className="min-w-0">
+                        <p className="text-sm font-bold text-[#0F172A] truncate">{r.testName}</p>
+                        <p className="text-xs text-[#64748B]">Ref: {r.referenceRange || 'N/A'} {r.unit}</p>
+                      </div>
+                      <Badge variant="red">{r.value} {r.unit}</Badge>
+                    </button>
+                  ))}
+              </CardBody>
+            </Card>
+          )}
+
+          {/* AI Simple Explanation Preview */}
+          {report.aiSummary && (
+            <Card className="bg-gradient-to-br from-[#EFF6FF]/60 via-white to-[#F0FDFA]/50 border-blue-200/70">
+              <CardHeader
+                title="AI-Generated Simple Explanation"
+                subtitle="Plain-language clinical overview"
+                icon={<Brain className="w-4 h-4" />}
+                action={
+                  <button onClick={() => setActiveSection('ai')} className="text-xs font-semibold text-[#2563EB] hover:underline cursor-pointer">
+                    Full AI Summary
+                  </button>
+                }
+              />
+              <CardBody className="space-y-3">
+                <p className="text-sm text-[#334155] leading-relaxed whitespace-pre-line">{report.aiSummary}</p>
+                {(report.doctorQuestions?.length ?? 0) > 0 && (
+                  <div className="pt-3 border-t border-slate-200/70">
+                    <p className="text-xs font-semibold text-amber-700 mb-1.5 flex items-center gap-1">
+                      <Lightbulb className="w-3.5 h-3.5 text-[#F59E0B]" /> Suggested Questions for Your Doctor
+                    </p>
+                    <ul className="space-y-1">
+                      {report.doctorQuestions!.slice(0, 3).map((q, i) => (
+                        <li key={i} className="text-xs text-[#475569] flex items-start gap-1.5">
+                          <ChevronRight className="w-3.5 h-3.5 text-[#F59E0B] flex-shrink-0 mt-0.5" />
+                          {q}
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                  <ChevronRight className="w-4 h-4 text-navy-300 ml-auto" />
-                </button>
-              )}
-              {hasMeds && (
-                <button onClick={() => setActiveSection('medicines')} className="flex items-center gap-3 p-3 bg-slate-50 hover:bg-slate-100 rounded-xl text-left transition-colors">
-                  <Pill className="w-5 h-5 text-blue-600" />
-                  <div>
-                    <p className="text-sm font-medium text-navy-700">Medicines</p>
-                    <p className="text-xs text-navy-400">{report.medicines!.length} medicines & dosages</p>
-                  </div>
-                  <ChevronRight className="w-4 h-4 text-navy-300 ml-auto" />
-                </button>
-              )}
-              {hasDiagnoses && (
-                <button onClick={() => setActiveSection('diagnoses')} className="flex items-center gap-3 p-3 bg-slate-50 hover:bg-slate-100 rounded-xl text-left transition-colors">
-                  <Stethoscope className="w-5 h-5 text-purple-600" />
-                  <div>
-                    <p className="text-sm font-medium text-navy-700">Diagnoses</p>
-                    <p className="text-xs text-navy-400">{report.diagnoses!.length} diagnoses recorded</p>
-                  </div>
-                  <ChevronRight className="w-4 h-4 text-navy-300 ml-auto" />
-                </button>
-              )}
-              {hasDischarge && (
-                <button onClick={() => setActiveSection('discharge')} className="flex items-center gap-3 p-3 bg-slate-50 hover:bg-slate-100 rounded-xl text-left transition-colors">
-                  <FileHeart className="w-5 h-5 text-rose-600" />
-                  <div>
-                    <p className="text-sm font-medium text-navy-700">Discharge Summary</p>
-                    <p className="text-xs text-navy-400">Admission, discharge, follow-up details</p>
-                  </div>
-                  <ChevronRight className="w-4 h-4 text-navy-300 ml-auto" />
-                </button>
-              )}
-            </div>
-          </CardBody>
-        </Card>
+                )}
+              </CardBody>
+            </Card>
+          )}
+        </div>
       )}
 
       {/* ── Lab Results ───────────────────────────────────────────────── */}

@@ -1,10 +1,12 @@
 import { useState } from 'react';
-import { Activity, Menu, X, LogOut, Sparkles, Globe, ChevronDown, FolderOpen, FileText } from 'lucide-react';
+import {
+  Activity, Menu, X, LogOut, Sparkles, ChevronDown, FolderOpen, FileText,
+  PanelLeftClose, PanelLeftOpen, MessageSquare,
+} from 'lucide-react';
 import { navItems, type PageKey } from '@/config/navigation';
 import { useRouter } from '@/context/RouterContext';
 import { useApp } from '@/context/AppContext';
 import { NavIcon } from '@/components/NavIcon';
-import { Badge } from '@/components/ui/Badge';
 import { UserAvatar } from '@/components/ui/UserAvatar';
 import { supabase } from '@/lib/supabase';
 import { useLanguage } from '@/context/LanguageContext';
@@ -14,9 +16,18 @@ interface SidebarProps {
   onNavigate?: () => void;
   onGoHome?: () => void;
   onClose?: () => void;
+  collapsed?: boolean;
+  onToggleCollapse?: () => void;
 }
 
-export function Sidebar({ onNavigate, onGoHome, onClose }: SidebarProps) {
+const NAV_GROUPS: { title: string; keys: PageKey[] }[] = [
+  { title: 'Overview', keys: ['dashboard', 'copilot', 'insights'] },
+  { title: 'Reports & Records', keys: ['reports', 'report-analysis', 'report-comparison', 'records', 'abha'] },
+  { title: 'Care & Tracking', keys: ['timeline', 'medications', 'reminders', 'goals'] },
+  { title: 'Account', keys: ['profile', 'settings', 'privacy'] },
+];
+
+export function Sidebar({ onNavigate, onGoHome, onClose, collapsed = false, onToggleCollapse }: SidebarProps) {
   const { page, navigate } = useRouter();
   const { state, dispatch, isDemo } = useApp();
   const { uiLang, setUiLang, T } = useLanguage();
@@ -67,28 +78,53 @@ export function Sidebar({ onNavigate, onGoHome, onClose }: SidebarProps) {
   };
 
   return (
-    <div className="flex flex-col h-full w-full sm:w-64 bg-white border-r border-slate-200/80 flex-shrink-0 shadow-sm">
-      <div className="flex items-center justify-between px-5 py-4 border-b border-slate-100">
+    <aside
+      className={`flex flex-col h-full bg-white border-r border-slate-200/80 flex-shrink-0 transition-all duration-200 select-none ${
+        collapsed ? 'w-[76px]' : 'w-full sm:w-[264px]'
+      }`}
+    >
+      {/* Brand Header */}
+      <div className={`flex items-center border-b border-slate-100 h-16 ${collapsed ? 'justify-center px-2' : 'justify-between px-4'}`}>
         <button
           onClick={onGoHome}
-          className="flex items-center gap-3 text-left hover:bg-slate-50/70 transition-colors flex-1 group cursor-pointer"
-          title="Go to Homepage"
+          className={`flex items-center gap-2.5 text-left rounded-xl p-1 hover:bg-slate-50 transition-colors cursor-pointer group ${
+            collapsed ? 'justify-center' : 'flex-1 min-w-0'
+          }`}
+          title="HealthPilot AI — Go to Homepage"
         >
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-teal-600 to-emerald-500 flex items-center justify-center text-white shadow-md shadow-teal-600/20 group-hover:scale-105 transition-transform flex-shrink-0">
+          <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#2563EB] to-[#0EA5A4] flex items-center justify-center text-white shadow-sm shadow-blue-600/20 group-hover:scale-105 transition-transform flex-shrink-0">
             <Activity className="w-5 h-5 text-white stroke-[2.5]" />
           </div>
-          <div>
-            <div className="flex items-center gap-1.5">
-              <h1 className="font-heading font-extrabold text-navy-900 text-base leading-tight">HealthPilot</h1>
-              <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-teal-50 text-teal-700 border border-teal-200/60">AI</span>
+          {!collapsed && (
+            <div className="min-w-0">
+              <div className="flex items-center gap-1.5">
+                <span className="font-heading font-extrabold text-[#0F172A] text-[15px] tracking-tight truncate">
+                  HealthPilot
+                </span>
+                <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-md bg-[#EFF6FF] text-[#2563EB] border border-[#DBEAFE]">
+                  AI
+                </span>
+              </div>
+              <p className="text-[11px] text-[#64748B] font-medium truncate">Personal Health Copilot</p>
             </div>
-            <p className="text-[11px] text-navy-400 font-medium">Personal Health Copilot</p>
-          </div>
+          )}
         </button>
+
+        {onToggleCollapse && !collapsed && (
+          <button
+            onClick={onToggleCollapse}
+            className="p-1.5 rounded-lg text-[#64748B] hover:text-[#0F172A] hover:bg-slate-100 transition-colors cursor-pointer flex-shrink-0"
+            title="Collapse sidebar"
+            aria-label="Collapse sidebar"
+          >
+            <PanelLeftClose className="w-4 h-4" />
+          </button>
+        )}
+
         {onClose && (
           <button
             onClick={onClose}
-            className="p-2 -mr-2 rounded-xl text-slate-400 hover:text-navy-700 hover:bg-slate-100 transition-colors cursor-pointer"
+            className="p-2 -mr-1 rounded-xl text-[#64748B] hover:text-[#0F172A] hover:bg-slate-100 transition-colors cursor-pointer"
             title="Close menu"
             aria-label="Close menu"
           >
@@ -97,94 +133,142 @@ export function Sidebar({ onNavigate, onGoHome, onClose }: SidebarProps) {
         )}
       </div>
 
-      <div className="px-3 pt-3 flex items-center gap-2">
-        {/* Demo Mode Badge */}
-        {isDemo && (
-          <div className="flex items-center gap-1.5 flex-shrink-0">
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200">
-              <Sparkles className="w-3 h-3 text-amber-500" />
-              Demo
-            </span>
-            {onGoHome && (
-              <button
-                onClick={onGoHome}
-                className="text-[11px] text-teal-700 hover:text-teal-800 font-medium bg-teal-50 hover:bg-teal-100 px-2.5 py-0.5 rounded-full transition-colors whitespace-nowrap cursor-pointer"
-                title="Return to Homepage"
-              >
-                Homepage
-              </button>
+      {/* Expand button when collapsed */}
+      {onToggleCollapse && collapsed && (
+        <div className="px-2 pt-2.5 flex justify-center">
+          <button
+            onClick={onToggleCollapse}
+            className="w-full py-2 rounded-xl text-[#64748B] hover:text-[#2563EB] hover:bg-[#EFF6FF] transition-colors flex items-center justify-center cursor-pointer"
+            title="Expand sidebar"
+            aria-label="Expand sidebar"
+          >
+            <PanelLeftOpen className="w-4 h-4" />
+          </button>
+        </div>
+      )}
+
+      {/* Demo badge & Language Switcher (expanded) */}
+      {!collapsed && (
+        <div className="px-3 pt-3 flex items-center gap-2">
+          {isDemo && (
+            <div className="flex items-center gap-1.5 flex-shrink-0">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200/80">
+                <Sparkles className="w-3 h-3 text-[#F59E0B]" />
+                Demo
+              </span>
+              {onGoHome && (
+                <button
+                  onClick={onGoHome}
+                  className="text-[11px] text-[#2563EB] hover:text-[#1D4ED8] font-semibold bg-[#EFF6FF] hover:bg-blue-100 px-2 py-0.5 rounded-full transition-colors whitespace-nowrap cursor-pointer"
+                  title="Return to Homepage"
+                >
+                  Home
+                </button>
+              )}
+            </div>
+          )}
+
+          <div className="relative flex-1 min-w-0">
+            <button
+              onClick={() => setLangMenuOpen(!langMenuOpen)}
+              className="w-full flex items-center justify-between gap-1.5 px-2.5 py-1.5 rounded-xl border border-slate-200/90 text-xs text-[#0F172A] hover:bg-slate-50 hover:border-slate-300 transition-all cursor-pointer"
+              title={T('common.language')}
+            >
+              <span className="flex items-center gap-1.5 truncate">
+                <span>{currentLang.flag}</span>
+                <span className="font-medium truncate">{currentLang.nativeName}</span>
+              </span>
+              <ChevronDown className={`w-3.5 h-3.5 text-[#64748B] transition-transform flex-shrink-0 ${langMenuOpen ? 'rotate-180' : ''}`} />
+            </button>
+
+            {langMenuOpen && (
+              <>
+                <div className="fixed inset-0 z-20" onClick={() => setLangMenuOpen(false)} />
+                <div className="absolute left-0 right-0 top-full mt-1 bg-white border border-slate-200 rounded-xl shadow-card-lg z-30 py-1 overflow-hidden animate-fade-in">
+                  {LANGUAGES.map((l) => (
+                    <button
+                      key={l.code}
+                      onClick={() => {
+                        setUiLang(l.code);
+                        setLangMenuOpen(false);
+                      }}
+                      className={`w-full flex items-center gap-2 px-3 py-1.5 text-xs text-left transition-colors cursor-pointer ${
+                        uiLang === l.code
+                          ? 'bg-[#EFF6FF] text-[#2563EB] font-semibold'
+                          : 'text-[#0F172A] hover:bg-slate-50'
+                      }`}
+                    >
+                      <span>{l.flag}</span>
+                      <span className="flex-1 truncate">{l.nativeName}</span>
+                      <span className="text-[10px] text-[#64748B]">{l.name}</span>
+                    </button>
+                  ))}
+                </div>
+              </>
             )}
           </div>
-        )}
+        </div>
+      )}
 
-        {/* Quick Language Switcher Dropdown */}
-        <div className="relative flex-1">
-          <button
-            onClick={() => setLangMenuOpen(!langMenuOpen)}
-            className="w-full flex items-center justify-between gap-1.5 px-2.5 py-1.5 rounded-lg border border-slate-200/80 text-xs text-navy-700 hover:bg-slate-50 transition-all cursor-pointer"
-            title={T('common.language')}
-          >
-            <span className="flex items-center gap-1.5 truncate">
-              <span>{currentLang.flag}</span>
-              <span className="font-medium truncate">{currentLang.nativeName}</span>
-            </span>
-            <ChevronDown className={`w-3.5 h-3.5 text-navy-400 transition-transform ${langMenuOpen ? 'rotate-180' : ''}`} />
-          </button>
+      {/* Navigation Groups */}
+      <nav className={`flex-1 overflow-y-auto overflow-x-hidden py-3 ${collapsed ? 'px-2 space-y-1.5' : 'px-3 space-y-4'}`}>
+        {NAV_GROUPS.map((group) => {
+          const groupItems = group.keys
+            .map((k) => navItems.find((i) => i.key === k))
+            .filter((i): i is (typeof navItems)[number] => Boolean(i));
 
-          {langMenuOpen && (
-            <>
-              <div className="fixed inset-0 z-20" onClick={() => setLangMenuOpen(false)} />
-              <div className="absolute left-0 right-0 top-full mt-1 bg-white border border-slate-200 rounded-xl shadow-lg z-30 py-1 overflow-hidden animate-fade-in">
-                {LANGUAGES.map((l) => (
+          return (
+            <div key={group.title} className="space-y-0.5">
+              {!collapsed && (
+                <p className="px-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-[#64748B]/80">
+                  {group.title}
+                </p>
+              )}
+              {groupItems.map((item) => {
+                const isActive = page === item.key;
+                const label = getNavLabel(item);
+                return (
                   <button
-                    key={l.code}
-                    onClick={() => {
-                      setUiLang(l.code);
-                      setLangMenuOpen(false);
-                    }}
-                    className={`w-full flex items-center gap-2 px-3 py-1.5 text-xs text-left transition-colors cursor-pointer ${
-                      uiLang === l.code
-                        ? 'bg-teal-50 text-teal-700 font-semibold'
-                        : 'text-navy-700 hover:bg-slate-50'
+                    key={item.key}
+                    onClick={() => handleNav(item.key)}
+                    title={collapsed ? label : undefined}
+                    aria-label={label}
+                    className={`w-full flex items-center rounded-xl text-[13px] font-medium transition-all duration-150 cursor-pointer ${
+                      collapsed ? 'justify-center p-2.5' : 'gap-2.5 px-3 py-2'
+                    } ${
+                      isActive
+                        ? 'bg-[#EFF6FF] text-[#2563EB] font-semibold shadow-2xs border border-[#DBEAFE]'
+                        : 'text-[#64748B] hover:bg-slate-50 hover:text-[#0F172A] border border-transparent'
                     }`}
                   >
-                    <span>{l.flag}</span>
-                    <span className="flex-1 truncate">{l.nativeName}</span>
-                    <span className="text-[10px] text-navy-400">{l.name}</span>
+                    <NavIcon
+                      name={item.icon}
+                      className={`w-[18px] h-[18px] flex-shrink-0 transition-colors ${
+                        isActive ? 'text-[#2563EB]' : 'text-[#64748B]'
+                      }`}
+                    />
+                    {!collapsed && (
+                      <>
+                        <span className="truncate flex-1 text-left">{label}</span>
+                        {isActive && <span className="w-1.5 h-1.5 rounded-full bg-[#2563EB]" />}
+                      </>
+                    )}
                   </button>
-                ))}
-              </div>
-            </>
-          )}
-        </div>
-      </div>
-
-      <nav className="flex-1 overflow-y-auto py-3 px-3 space-y-1">
-        {navItems.map((item) => {
-          const isActive = page === item.key;
-          return (
-            <button
-              key={item.key}
-              onClick={() => handleNav(item.key)}
-              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-all duration-200 cursor-pointer ${
-                isActive
-                  ? 'bg-gradient-to-r from-teal-50 to-teal-50/40 text-teal-800 font-semibold shadow-sm border border-teal-100'
-                  : 'text-navy-600 hover:bg-slate-50 hover:text-navy-900'
-              }`}
-            >
-              <NavIcon name={item.icon} className={`w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0 ${isActive ? 'text-teal-600' : 'text-navy-400'}`} />
-              <span className="truncate flex-1 text-left">{getNavLabel(item)}</span>
-              {isActive && <span className="w-1.5 h-1.5 rounded-full bg-teal-500 shadow-sm shadow-teal-500/50" />}
-            </button>
+                );
+              })}
+            </div>
           );
         })}
       </nav>
 
-      <div className="p-3 border-t border-slate-100 bg-slate-50/40">
+      {/* User Profile & Sign Out */}
+      <div className={`border-t border-slate-100 bg-slate-50/60 ${collapsed ? 'p-2 space-y-1.5' : 'p-3 space-y-2'}`}>
         <button
           onClick={() => handleNav('profile')}
-          className="w-full flex items-center gap-3 px-3 py-2.5 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:border-teal-300 hover:shadow-sm transition-all mb-2 text-left group cursor-pointer"
-          title="View & Edit Profile"
+          className={`w-full flex items-center rounded-xl bg-white border border-slate-200/80 shadow-2xs hover:border-[#2563EB]/40 hover:shadow-sm transition-all text-left group cursor-pointer ${
+            collapsed ? 'justify-center p-1.5' : 'gap-2.5 px-2.5 py-2'
+          }`}
+          title={state.profile?.fullName ?? 'View & Edit Profile'}
         >
           <UserAvatar
             name={state.profile?.fullName ?? 'User'}
@@ -192,22 +276,28 @@ export function Sidebar({ onNavigate, onGoHome, onClose }: SidebarProps) {
             size="sm"
             showStatus={true}
           />
-          <div className="flex-1 min-w-0">
-            <p className="text-xs font-bold text-navy-900 group-hover:text-teal-700 transition-colors truncate">
-              {state.profile?.fullName ?? 'User'}
-            </p>
-            <p className="text-[10px] text-navy-400 truncate">{state.profile?.email ?? 'health@user.com'}</p>
-          </div>
+          {!collapsed && (
+            <div className="flex-1 min-w-0">
+              <p className="text-xs font-bold text-[#0F172A] group-hover:text-[#2563EB] transition-colors truncate">
+                {state.profile?.fullName ?? 'User'}
+              </p>
+              <p className="text-[10px] text-[#64748B] truncate">{state.profile?.email ?? 'health@user.com'}</p>
+            </div>
+          )}
         </button>
+
         <button
           onClick={handleLogout}
-          className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-navy-500 hover:bg-rose-50 hover:text-rose-600 transition-all duration-200 cursor-pointer"
+          title={T('nav.signOut')}
+          className={`w-full flex items-center justify-center gap-2 rounded-xl text-xs font-semibold text-[#64748B] hover:bg-red-50 hover:text-[#EF4444] transition-all duration-150 cursor-pointer ${
+            collapsed ? 'p-2' : 'px-3 py-2'
+          }`}
         >
-          <LogOut className="w-3.5 h-3.5" />
-          {T('nav.signOut')}
+          <LogOut className="w-3.5 h-3.5 flex-shrink-0" />
+          {!collapsed && <span>{T('nav.signOut')}</span>}
         </button>
       </div>
-    </div>
+    </aside>
   );
 }
 
@@ -215,7 +305,7 @@ export function MobileSidebar({ open, onClose, onGoHome }: { open: boolean; onCl
   if (!open) return null;
   return (
     <div className="lg:hidden fixed inset-0 z-50">
-      <div className="fixed inset-0 bg-navy-900/50 backdrop-blur-xs transition-opacity" onClick={onClose} />
+      <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-xs transition-opacity" onClick={onClose} />
       <div className="fixed left-0 top-0 bottom-0 w-72 max-w-[85vw] h-full h-[100dvh] bg-white shadow-2xl z-10 animate-slide-in-right">
         <Sidebar onNavigate={onClose} onGoHome={() => { onClose(); onGoHome?.(); }} onClose={onClose} />
       </div>
@@ -229,26 +319,29 @@ export function MobileTopBar({ onMenuClick, onGoHome }: { onMenuClick: () => voi
   const [langOpen, setLangOpen] = useState(false);
 
   return (
-    <div className="lg:hidden flex items-center justify-between px-4 py-3 bg-white border-b border-slate-200 sticky top-0 z-30">
-      <button onClick={onGoHome} className="flex items-center gap-2 text-left cursor-pointer hover:opacity-80 transition-opacity">
-        <div className="w-8 h-8 rounded-lg bg-teal-600 flex items-center justify-center">
-          <Activity className="w-4 h-4 text-white" />
+    <div className="lg:hidden flex items-center justify-between px-4 py-3 bg-white/95 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-30">
+      <button onClick={onGoHome} className="flex items-center gap-2.5 text-left cursor-pointer hover:opacity-85 transition-opacity">
+        <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#2563EB] to-[#0EA5A4] flex items-center justify-center shadow-xs">
+          <Activity className="w-4 h-4 text-white stroke-[2.5]" />
         </div>
-        <span className="font-bold text-navy-800">HealthPilot</span>
+        <div className="flex items-center gap-1">
+          <span className="font-heading font-extrabold text-[#0F172A] text-[15px]">HealthPilot</span>
+          <span className="text-[9px] font-bold px-1 py-0.5 rounded bg-[#EFF6FF] text-[#2563EB]">AI</span>
+        </div>
       </button>
       <div className="flex items-center gap-2">
         <div className="relative">
           <button
             onClick={() => setLangOpen(!langOpen)}
-            className="flex items-center gap-1 px-2 py-1 rounded-lg border border-slate-200 text-xs text-navy-700 bg-slate-50"
+            className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl border border-slate-200 text-xs text-[#0F172A] bg-slate-50 hover:bg-slate-100 transition-colors cursor-pointer"
           >
             <span>{currentLang.flag}</span>
-            <span className="text-[11px] font-medium">{currentLang.name.substring(0, 3)}</span>
+            <span className="text-[11px] font-semibold">{currentLang.name.substring(0, 3)}</span>
           </button>
           {langOpen && (
             <>
               <div className="fixed inset-0 z-30" onClick={() => setLangOpen(false)} />
-              <div className="absolute right-0 top-full mt-1 bg-white border border-slate-200 rounded-xl shadow-lg z-40 py-1 min-w-[140px]">
+              <div className="absolute right-0 top-full mt-1 bg-white border border-slate-200 rounded-xl shadow-card-lg z-40 py-1 min-w-[148px] animate-fade-in">
                 {LANGUAGES.map((l) => (
                   <button
                     key={l.code}
@@ -256,8 +349,8 @@ export function MobileTopBar({ onMenuClick, onGoHome }: { onMenuClick: () => voi
                       setUiLang(l.code);
                       setLangOpen(false);
                     }}
-                    className={`w-full flex items-center gap-2 px-3 py-1.5 text-xs text-left ${
-                      uiLang === l.code ? 'bg-teal-50 text-teal-700 font-semibold' : 'text-navy-700 hover:bg-slate-50'
+                    className={`w-full flex items-center gap-2 px-3 py-1.5 text-xs text-left cursor-pointer ${
+                      uiLang === l.code ? 'bg-[#EFF6FF] text-[#2563EB] font-semibold' : 'text-[#0F172A] hover:bg-slate-50'
                     }`}
                   >
                     <span>{l.flag}</span>
@@ -268,8 +361,8 @@ export function MobileTopBar({ onMenuClick, onGoHome }: { onMenuClick: () => voi
             </>
           )}
         </div>
-        <button onClick={onMenuClick} className="p-2 rounded-lg hover:bg-slate-100 cursor-pointer" aria-label="Open navigation menu">
-          <Menu className="w-5 h-5 text-navy-600" />
+        <button onClick={onMenuClick} className="p-2 rounded-xl hover:bg-slate-100 cursor-pointer" aria-label="Open navigation menu">
+          <Menu className="w-5 h-5 text-[#0F172A]" />
         </button>
       </div>
     </div>
@@ -281,13 +374,13 @@ export function MobileBottomNav({ onOpenMenu }: { onOpenMenu: () => void }) {
 
   const tabs: { key: PageKey; label: string; icon: typeof Activity; isAi?: boolean }[] = [
     { key: 'dashboard', label: 'Dashboard', icon: Activity },
-    { key: 'copilot', label: 'Copilot', icon: Sparkles, isAi: true },
-    { key: 'records', label: 'Records', icon: FolderOpen },
     { key: 'reports', label: 'Reports', icon: FileText },
+    { key: 'copilot', label: 'Assistant', icon: MessageSquare, isAi: true },
+    { key: 'records', label: 'Records', icon: FolderOpen },
   ];
 
   return (
-    <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200/90 px-2 py-1 shadow-[0_-4px_20px_rgba(0,0,0,0.06)] pb-[max(0.35rem,env(safe-area-inset-bottom))]">
+    <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200/90 px-2 py-1 shadow-[0_-4px_20px_rgba(15,23,42,0.06)] pb-[max(0.35rem,env(safe-area-inset-bottom))]">
       <div className="flex items-center justify-around max-w-md mx-auto">
         {tabs.map((tab) => {
           const isActive = page === tab.key;
@@ -296,16 +389,14 @@ export function MobileBottomNav({ onOpenMenu }: { onOpenMenu: () => void }) {
             <button
               key={tab.key}
               onClick={() => navigate(tab.key)}
-              className={`flex flex-col items-center justify-center py-1 px-3 rounded-xl transition-all cursor-pointer min-w-[56px] relative ${
-                isActive
-                  ? 'text-teal-700 font-semibold'
-                  : 'text-navy-400 hover:text-navy-700'
+              className={`flex flex-col items-center justify-center py-1 px-2.5 rounded-xl transition-all cursor-pointer min-w-[56px] relative ${
+                isActive ? 'text-[#2563EB] font-semibold' : 'text-[#64748B] hover:text-[#0F172A]'
               }`}
             >
-              <div className={`relative p-1 rounded-lg ${isActive ? 'bg-teal-50' : ''}`}>
-                <Icon className={`w-5 h-5 ${isActive ? 'text-teal-600 stroke-[2.5]' : 'text-navy-400'}`} />
+              <div className={`relative p-1.5 rounded-xl transition-colors ${isActive ? 'bg-[#EFF6FF]' : ''}`}>
+                <Icon className={`w-[18px] h-[18px] ${isActive ? 'text-[#2563EB] stroke-[2.25]' : 'text-[#64748B]'}`} />
                 {tab.isAi && (
-                  <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-teal-500 ring-2 ring-white" />
+                  <span className="absolute top-0.5 right-0.5 w-2 h-2 rounded-full bg-[#0EA5A4] ring-2 ring-white" />
                 )}
               </div>
               <span className="text-[10px] mt-0.5 leading-tight">{tab.label}</span>
@@ -314,12 +405,12 @@ export function MobileBottomNav({ onOpenMenu }: { onOpenMenu: () => void }) {
         })}
         <button
           onClick={onOpenMenu}
-          className="flex flex-col items-center justify-center py-1 px-3 rounded-xl text-navy-400 hover:text-navy-700 transition-all cursor-pointer min-w-[56px]"
+          className="flex flex-col items-center justify-center py-1 px-2.5 rounded-xl text-[#64748B] hover:text-[#0F172A] transition-all cursor-pointer min-w-[56px]"
           title="More options"
           aria-label="More navigation options"
         >
-          <div className="p-1 rounded-lg">
-            <Menu className="w-5 h-5 text-navy-400" />
+          <div className="p-1.5 rounded-xl">
+            <Menu className="w-[18px] h-[18px] text-[#64748B]" />
           </div>
           <span className="text-[10px] mt-0.5 leading-tight">More</span>
         </button>

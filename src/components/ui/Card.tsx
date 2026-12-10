@@ -21,12 +21,12 @@ export function Card({ children, className = '', hover, onClick, ...rest }: Card
 
 export function CardHeader({ title, subtitle, icon, action }: { title: string; subtitle?: string; icon?: ReactNode; action?: ReactNode }) {
   return (
-    <div className="flex flex-wrap items-start justify-between gap-3 p-5 border-b border-slate-100">
+    <div className="flex flex-wrap items-start justify-between gap-3 px-5 py-4 border-b border-slate-100">
       <div className="flex items-center gap-3 min-w-0">
-        {icon && <div className="flex-shrink-0 w-10 h-10 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center">{icon}</div>}
+        {icon && <div className="flex-shrink-0 w-9 h-9 rounded-xl bg-blue-50 text-[#2563EB] border border-blue-100/80 flex items-center justify-center">{icon}</div>}
         <div className="min-w-0">
-          <h3 className="font-semibold text-navy-800">{title}</h3>
-          {subtitle && <p className="text-sm text-navy-400 mt-0.5">{subtitle}</p>}
+          <h3 className="font-heading font-semibold text-[#0F172A] text-base">{title}</h3>
+          {subtitle && <p className="text-xs sm:text-sm text-[#64748B] mt-0.5">{subtitle}</p>}
         </div>
       </div>
       {action}
