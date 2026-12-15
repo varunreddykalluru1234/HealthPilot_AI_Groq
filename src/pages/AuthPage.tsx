@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Activity, Mail, Lock, User, Eye, EyeOff, ArrowLeft, Sparkles, AlertCircle, MailCheck, Info } from 'lucide-react';
+import { Auth3DShowcase } from '@/components/auth/Auth3DShowcase';
 import { useApp } from '@/context/AppContext';
 import { useToast } from '@/components/Toast';
 import { Button } from '@/components/ui/Button';
@@ -150,39 +151,8 @@ export function AuthPage({ onSuccess, onBack }: AuthPageProps) {
 
   return (
     <div className="min-h-screen w-full flex overflow-x-hidden">
-      {/* Left panel */}
-      <div className="hidden lg:flex lg:w-1/2 bg-[#0F172A] relative overflow-hidden">
-        <div className="absolute inset-0">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-[#2563EB]/25 rounded-full blur-3xl" />
-          <div className="absolute bottom-0 left-0 w-80 h-80 bg-[#0EA5A4]/20 rounded-full blur-3xl" />
-        </div>
-        <div className="relative flex flex-col justify-between p-12 text-white">
-          <div className="flex items-center gap-2.5">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#2563EB] to-[#0EA5A4] flex items-center justify-center shadow-md shadow-blue-600/25">
-              <Activity className="w-5 h-5 text-white stroke-[2.5]" />
-            </div>
-            <span className="font-heading font-bold text-lg tracking-tight">HealthPilot AI</span>
-          </div>
-          <div>
-            <h2 className="font-heading text-4xl font-bold leading-tight mb-4">
-              Your Health,
-              <br />
-              Understood. Organized. Managed.
-            </h2>
-            <p className="text-slate-300 leading-relaxed max-w-md">
-              An AI-powered personal health copilot that brings your health information together, helps you understand it, and supports you throughout your healthcare journey.
-            </p>
-          </div>
-          <div className="space-y-3">
-            {['AI-powered report analysis', 'Track your health journey', 'Personalized insights from your data'].map((f) => (
-              <div key={f} className="flex items-center gap-3 text-slate-200 text-sm">
-                <div className="w-2 h-2 rounded-full bg-[#0EA5A4]" />
-                {f}
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
+      {/* Left 3D interactive showcase panel */}
+      <Auth3DShowcase />
 
       {/* Right panel - form */}
       <div className="flex-1 min-w-0 flex items-center justify-center p-6 bg-white">
