@@ -143,7 +143,7 @@ HealthPilot AI is designed as a healthcare information management and assistance
 * **Event:** HacXLerate 2026 — byteXL / Kampus.vc
 * **Developer:** Varun Reddy Kalluru
 
-🌐 **Live Application:** https://aipoweredpersonalhealthcopilot.netlify.app/
+🌐 **Live Application:** https://healthcopilot.netlify.app/
 
 💻 **GitHub Repository:** https://github.com/varunreddykalluru1234/HealthPilot_AI_Groq
 
