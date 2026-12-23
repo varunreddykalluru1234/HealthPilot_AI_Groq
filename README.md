@@ -4,7 +4,7 @@
 
 **Transforming fragmented healthcare information into meaningful, actionable insights.**
 
-🌐 **Live Demo:** https://aipoweredpersonalhealthcopilot.netlify.app/
+🌐 **Live Demo:** https://healthcopilot.netlify.app/
 
 ---
 
